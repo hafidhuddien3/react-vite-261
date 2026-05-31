@@ -1,13 +1,14 @@
 import React, { useState } from "react"
-import { Form, Button } from "react-bootstrap"
+import { Form } from "react-bootstrap"
 import type { Todo } from "../types/todo"
 import { CustomButton } from "./button/button"
 
 type Props = {
-  onAdd: (todo: Todo) => void
+  onAdd: (todo: Todo) => void,
+  setMode: React.Dispatch<React.SetStateAction<"add" | "edit" | "">>
 }
 
-export const AddTodo: React.FC<Props> = ({ onAdd }) => {
+export const AddTodo: React.FC<Props> = ({ onAdd, setMode }) => {
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
 
@@ -22,6 +23,7 @@ export const AddTodo: React.FC<Props> = ({ onAdd }) => {
     onAdd(newTodo)
     setTitle("")
     setDescription("")
+    setMode("") 
   }
 
   return (

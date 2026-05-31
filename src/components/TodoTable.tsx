@@ -5,9 +5,10 @@ import { CustomButton } from "./button/button";
 
 type Props = {
   todos: Todo[];
+  setMode: React.Dispatch<React.SetStateAction<"add" | "edit" | "">>;
 };
 
-export const TodoTable: React.FC<Props> = ({ todos }) => {
+export const TodoTable: React.FC<Props> = ({ todos, setMode }) => {
   return (
     <Table striped bordered hover responsive>
       <colgroup>
@@ -43,9 +44,22 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
               className="d-flex justify-content-center gap-2 flex-column flex-md-row"
               style={{ flex: 0.5 }}
             >
-              <CustomButton name="" icon="bi-pencil-square" />
+              <CustomButton
+                name=""
+                icon="bi-pencil-square"
+                onClick={() => setMode("edit")}
+              />
 
-              <CustomButton name="" icon="bi-trash" variant="danger" />
+              <CustomButton
+                name=""
+                icon="bi-trash"
+                variant="danger"
+                onClick={() => {
+                  if (confirm("Delete Todo?")) {
+                    // delete todo
+                  }
+                }}
+              />
             </td>
           </tr>
         ))}
