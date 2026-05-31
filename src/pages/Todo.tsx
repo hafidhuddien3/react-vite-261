@@ -6,7 +6,7 @@ import { useTodoStore } from "../store/todoStore";
 
 function TodoPage() {
   const navigate = useNavigate();
-  const { todos, addTodo, toggleTodo, deleteTodo } = useTodoStore();
+  const { todos } = useTodoStore();
 
   return (
     <Container className="mt-5">
