@@ -3,6 +3,7 @@ import { Table, Badge } from "react-bootstrap";
 import type { Todo } from "../types/todo";
 import { CustomButton } from "./button/button";
 import { useNavigate } from "react-router-dom";
+import { useTodoStore } from "../store/todoStore";
 
 type Props = {
   todos: Todo[];
@@ -10,6 +11,7 @@ type Props = {
 
 export const TodoTable: React.FC<Props> = ({ todos }) => {
   const navigation = useNavigate();
+  const { toggleTodo, deleteTodo } = useTodoStore();
 
   return (
     <Table striped bordered hover responsive>
@@ -37,9 +39,31 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
             <td>{todo.description}</td>
             <td>
               {todo.completed ? (
-                <Badge bg="success">Completed</Badge>
+                <div
+                  className="d-flex justify-content-center gap-2 flex-column flex-md-row"
+                  style={{ flex: 0.5 }}
+                >
+                  <Badge bg="success">Completed</Badge>
+                  <CustomButton
+                    name=""
+                    icon="bi-check-circle"
+                    variant="success"
+                    onClick={() => toggleTodo(todo.id)}
+                  />
+                </div>
               ) : (
-                <Badge bg="warning">Pending</Badge>
+                <div
+                  className="d-flex justify-content-center gap-2 flex-column flex-md-row"
+                  style={{ flex: 0.5 }}
+                >
+                  <Badge bg="warning">Pending</Badge>
+                  <CustomButton
+                    name=""
+                    icon="bi-circle white text-white"
+                    variant="warning"
+                    onClick={() => toggleTodo(todo.id)}
+                  />
+                </div>
               )}
             </td>
             <td
@@ -58,7 +82,7 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
                 variant="danger"
                 onClick={() => {
                   if (confirm("Delete Todo?")) {
-                    // delete todo
+                    deleteTodo(todo.id);
                   }
                 }}
               />
