@@ -4,11 +4,10 @@ import type { Todo } from "../types/todo"
 import { CustomButton } from "./button/button"
 
 type Props = {
-  onAdd: (todo: Todo) => void,
-  setMode: React.Dispatch<React.SetStateAction<"add" | "edit" | "">>
+  onAdd: (todo: Todo) => void
 }
 
-export const AddTodo: React.FC<Props> = ({ onAdd, setMode }) => {
+export const AddTodo: React.FC<Props> = ({ onAdd }) => {
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
 
@@ -23,7 +22,6 @@ export const AddTodo: React.FC<Props> = ({ onAdd, setMode }) => {
     onAdd(newTodo)
     setTitle("")
     setDescription("")
-    setMode("") 
   }
 
   return (

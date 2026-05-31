@@ -2,13 +2,15 @@ import React from "react";
 import { Table, Badge } from "react-bootstrap";
 import type { Todo } from "../types/todo";
 import { CustomButton } from "./button/button";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   todos: Todo[];
-  setMode: React.Dispatch<React.SetStateAction<"add" | "edit" | "">>;
 };
 
-export const TodoTable: React.FC<Props> = ({ todos, setMode }) => {
+export const TodoTable: React.FC<Props> = ({ todos }) => {
+  const navigation = useNavigate();
+
   return (
     <Table striped bordered hover responsive>
       <colgroup>
@@ -47,7 +49,7 @@ export const TodoTable: React.FC<Props> = ({ todos, setMode }) => {
               <CustomButton
                 name=""
                 icon="bi-pencil-square"
-                onClick={() => setMode("edit")}
+                onClick={() => navigation(`/edit-todos/${todo.id}`)}
               />
 
               <CustomButton
