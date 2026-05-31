@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How to install
 
 ```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How to run the project
 
 ```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm run dev
 ```
+
+## Technologies used
+
+This project use React working in Vite + react-router v6 with HMR and some ESLint rules.
+
+## Folder structure
+
+src -> api
+    -> assets
+    -> components
+    -> hooks
+    -> pages
+    -> store
+    -> types
+
+## Brief explanation of the architecture
+
+src  
+The main source folder where all application code lives.
+
+api  
+Contains API client setup (e.g., Axios instance, interceptors) and functions for making requests.
+Example: todoApi.ts with methods like getTodos, addTodo, editTodo.
+
+assets  
+Stores static files such as images, icons, fonts, or global styles (CSS/SCSS).
+
+components  
+Reusable UI building blocks (buttons, tables, modals, forms).
+Example: CustomButton.tsx, TodoTable.tsx.
+
+hooks  
+Custom React hooks for encapsulating logic.
+Example: useFetchTodos.ts or useAuth.ts.
+
+pages  
+Full-page views that represent routes in the app.
+Example: HomePage.tsx, TodoPage.tsx, EditTodoPage.tsx.
+
+store  
+State management layer (Zustand, Redux, or Context).
+Example: todoStore.ts with actions like addTodo, editTodo, toggleTodo.
+
+types  
+TypeScript type definitions and interfaces.
+Example: Todo.ts defining the shape of a Todo object.
