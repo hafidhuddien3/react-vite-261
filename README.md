@@ -16,6 +16,7 @@ This project use React working in Vite + react-router v6 with HMR and some ESLin
 
 ## Folder structure
 
+```js
 src -> api
     -> assets
     -> components
@@ -23,6 +24,7 @@ src -> api
     -> pages
     -> store
     -> types
+```
 
 ## Brief explanation of the architecture
 
