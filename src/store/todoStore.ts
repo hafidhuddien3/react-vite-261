@@ -1,18 +1,12 @@
 import { create } from "zustand"
-
-type Todo = {
-  id: string
-  title: string
-  description: string
-  completed: boolean
-}
+import type { Todo } from "../types/todo"
 
 type TodoState = {
   todos: Todo[]
   addTodo: (todo: Todo) => void
   editTodo: (todo: Todo) => void
-  toggleTodo: (id: string) => void
-  deleteTodo: (id: string) => void
+  toggleTodo: (id: number) => void
+  deleteTodo: (id: number) => void
 }
 
 export const useTodoStore = create<TodoState>((set) => ({

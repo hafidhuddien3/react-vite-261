@@ -1,6 +1,6 @@
 export type Todo = {
-  id: string
-  title: string
-  description: string
+  id: number
+  todo: string
   completed: boolean
+  userId: number
 }

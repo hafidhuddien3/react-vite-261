@@ -3,7 +3,8 @@ import { Table, Badge } from "react-bootstrap";
 import type { Todo } from "../types/todo";
 import { CustomButton } from "./button/button";
 import { useNavigate } from "react-router-dom";
-import { useTodoStore } from "../store/todoStore";
+import { useTodo } from "../hooks/useTodo";
+import { deleteTodoAPI, toggleTodoAPI } from "../api/todoApi";
 
 type Props = {
   todos: Todo[];
@@ -11,7 +12,7 @@ type Props = {
 
 export const TodoTable: React.FC<Props> = ({ todos }) => {
   const navigation = useNavigate();
-  const { toggleTodo, deleteTodo } = useTodoStore();
+  const { toggleTodo, deleteTodo } = useTodo();
 
   return (
     <Table striped bordered hover responsive>
@@ -19,14 +20,12 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
         <col style={{ width: "5%" }} />
         <col style={{ width: "10%" }} />
         <col style={{ width: "10%" }} />
-        <col style={{ width: "10%" }} />
         <col style={{ width: "5%" }} />
       </colgroup>
       <thead>
         <tr>
           <th>#</th>
-          <th>Title</th>
-          <th>Description</th>
+          <th>Todo</th>
           <th>Status</th>
           <th></th>
         </tr>
@@ -35,8 +34,7 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
         {todos.map((todo, index) => (
           <tr key={todo.id}>
             <td>{index + 1}</td>
-            <td>{todo.title}</td>
-            <td>{todo.description}</td>
+            <td>{todo.todo}</td>
             <td>
               {todo.completed ? (
                 <div
@@ -48,7 +46,11 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
                     name=""
                     icon="bi-check-circle"
                     variant="success"
-                    onClick={() => toggleTodo(todo.id)}
+                    onClick={() => {
+                      toggleTodo(todo.id)
+                      toggleTodoAPI(todo)
+                    }
+                    }
                   />
                 </div>
               ) : (
@@ -61,7 +63,10 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
                     name=""
                     icon="bi-circle white text-white"
                     variant="warning"
-                    onClick={() => toggleTodo(todo.id)}
+                    onClick={() => {
+                      toggleTodo(todo.id)
+                      toggleTodoAPI(todo)
+                    }}
                   />
                 </div>
               )}
@@ -82,6 +87,7 @@ export const TodoTable: React.FC<Props> = ({ todos }) => {
                 variant="danger"
                 onClick={() => {
                   if (confirm("Delete Todo?")) {
+                    deleteTodoAPI(todo.id.toString());
                     deleteTodo(todo.id);
                   }
                 }}
